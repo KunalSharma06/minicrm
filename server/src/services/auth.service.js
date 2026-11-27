@@ -26,7 +26,6 @@ function publicUser(user) {
   };
 }
 
-// The token holds the user id and admin flag. It expires in 7 days.
 function makeToken(user) {
   const userId = String(user._id || user.id);
   return jwt.sign(
@@ -47,7 +46,7 @@ function checkPassword(password) {
   }
 }
 
-// ---------- The functions the controller uses ----------
+
 
 async function register(body) {
   const name = String(body.name || "").trim();
